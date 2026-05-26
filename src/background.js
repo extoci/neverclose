@@ -66,18 +66,66 @@ function canInject(tab) {
 
 function installPageGuard(nextState) {
   const key = "__nevercloseState";
+  const suppressMs = 5000;
 
   globalThis[key] = {
     armed: Boolean(nextState.armed),
-    thresholdMinutes: nextState.thresholdMinutes
+    thresholdMinutes: nextState.thresholdMinutes,
+    suppressUntil: globalThis[key]?.suppressUntil ?? 0
   };
 
   if (globalThis.__nevercloseBeforeUnloadInstalled) return;
   globalThis.__nevercloseBeforeUnloadInstalled = true;
 
+  function suppressNextUnload() {
+    globalThis[key].suppressUntil = Date.now() + suppressMs;
+  }
+
+  function linkFromEvent(event) {
+    const path = event.composedPath?.() ?? [];
+    for (const node of path) {
+      if (node?.tagName === "A" && node.href) return node;
+    }
+
+    return event.target?.closest?.("a[href]");
+  }
+
+  globalThis.addEventListener(
+    "click",
+    (event) => {
+      if (event.defaultPrevented || event.button !== 0) return;
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+      const link = linkFromEvent(event);
+      if (!link) return;
+
+      const target = link.getAttribute("target");
+      if (target && target.toLowerCase() !== "_self") return;
+      if (link.download) return;
+
+      suppressNextUnload();
+    },
+    true
+  );
+
+  globalThis.addEventListener(
+    "submit",
+    (event) => {
+      if (event.defaultPrevented) return;
+
+      const form = event.target;
+      const target = form?.getAttribute?.("target");
+      if (target && target.toLowerCase() !== "_self") return;
+
+      suppressNextUnload();
+    },
+    true
+  );
+
   globalThis.addEventListener("beforeunload", (event) => {
     const state = globalThis[key];
     if (!state?.armed) return;
+    if (Date.now() < state.suppressUntil) return;
 
     event.preventDefault();
     event.returnValue = "";

@@ -36,6 +36,8 @@ do with that as you will. i upload it to gh releases.
 
 modern browsers are picky about unload prompts. the page needs a real click/key interaction before chromium will show the dialog. this will not affect seriously important tabs, as you've probably already interacted with them considering they matter to you.
 
+chromium exposes the same unload event for closing, reloading, and address-bar navigation, so `neverclose` suppresses the prompt for obvious in-page navigation like clicking links or submitting forms. browser-level navigation can still look like closing from the extension's point of view.
+
 ## acknowledgements
 
 uses [geist mono](https://vercel.com/font) for the popup ui.
