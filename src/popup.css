@@ -1,0 +1,193 @@
+:root {
+  color-scheme: dark;
+  --bg: #050505;
+  --panel: #0b0b0b;
+  --text: #f2f2f2;
+  --muted: #858585;
+  --line: #222222;
+  --accent: #f4f4f4;
+  --warn: #ffcc66;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  src: url("../assets/fonts/geist-mono-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  src: url("../assets/fonts/geist-mono-latin-600-normal.woff2") format("woff2");
+  font-weight: 600 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  width: 318px;
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Geist Mono", "SFMono-Regular", "Cascadia Mono", "Liberation Mono", monospace;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.shell {
+  display: grid;
+  gap: 20px;
+  padding: 18px;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    var(--bg);
+  background-size: 18px 18px;
+}
+
+.topbar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.kicker {
+  margin: 0 0 7px;
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 0;
+}
+
+h1 {
+  margin: 0;
+  max-width: 210px;
+  font-size: 18px;
+  font-weight: 650;
+  line-height: 1.12;
+}
+
+.switch {
+  position: relative;
+  display: inline-flex;
+  width: 42px;
+  height: 24px;
+  cursor: pointer;
+}
+
+.switch input {
+  position: absolute;
+  opacity: 0;
+}
+
+.switch span {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #111111;
+  transition: border-color 140ms ease, background 140ms ease;
+}
+
+.switch span::after {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--muted);
+  transition: transform 140ms ease, background 140ms ease;
+}
+
+.switch input:checked + span {
+  border-color: #3b3b3b;
+  background: #191919;
+}
+
+.switch input:checked + span::after {
+  transform: translateX(18px);
+  background: var(--accent);
+}
+
+.meter,
+.control {
+  display: grid;
+  gap: 10px;
+}
+
+.meterTrack {
+  height: 8px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #101010;
+}
+
+.meterFill {
+  width: 0%;
+  height: 100%;
+  background: var(--accent);
+  transition: width 180ms ease, background 180ms ease;
+}
+
+.meterFill.isArmed {
+  background: var(--warn);
+}
+
+.meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.control label {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.thresholdRow {
+  display: grid;
+  grid-template-columns: 38px 1fr 38px;
+  gap: 8px;
+}
+
+.thresholdRow button,
+.thresholdRow input {
+  height: 38px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--panel);
+  color: var(--text);
+}
+
+.thresholdRow button {
+  cursor: pointer;
+}
+
+.thresholdRow button:hover {
+  border-color: #444444;
+  background: #121212;
+}
+
+.thresholdRow input {
+  width: 100%;
+  padding: 0 12px;
+  text-align: center;
+  outline: none;
+}
+
+.thresholdRow input:focus {
+  border-color: #555555;
+}

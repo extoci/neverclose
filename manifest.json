@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "neverclose",
+  "version": "0.1.0",
+  "description": "asks before closing tabs that have been open for a while.",
+  "permissions": ["alarms", "scripting", "storage", "tabs"],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "src/background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "neverclose",
+    "default_popup": "src/popup.html"
+  },
+  "icons": {
+    "128": "assets/icon-128.png"
+  }
+}

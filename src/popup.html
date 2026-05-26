@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>neverclose</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div>
+          <p class="kicker">neverclose</p>
+          <h1 id="stateLabel">checking tab</h1>
+        </div>
+        <label class="switch" title="toggle neverclose">
+          <input id="enabledInput" type="checkbox" checked>
+          <span></span>
+        </label>
+      </header>
+
+      <section class="meter" aria-label="current tab age">
+        <div class="meterTrack">
+          <div id="meterFill" class="meterFill"></div>
+        </div>
+        <div class="meta">
+          <span id="ageLabel">0m open</span>
+          <span id="remainingLabel">30m threshold</span>
+        </div>
+      </section>
+
+      <section class="control" aria-label="threshold minutes">
+        <label for="thresholdInput">threshold</label>
+        <div class="thresholdRow">
+          <button id="minusButton" type="button" title="decrease threshold">-</button>
+          <input id="thresholdInput" type="number" min="1" max="1440" step="1" inputmode="numeric">
+          <button id="plusButton" type="button" title="increase threshold">+</button>
+        </div>
+      </section>
+    </main>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
